@@ -1,0 +1,277 @@
+/* 3D Interaction Effects for SmartHostel */
+/* Applied only to elements with .ui-3d class */
+
+/* Base 3D container */
+.ui-3d {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 3D lift effect on hover */
+.ui-3d:hover {
+    transform: translateZ(20px) rotateX(2deg) rotateY(2deg);
+}
+
+/* 3D press effect on active/click */
+.ui-3d:active {
+    transform: translateZ(5px) rotateX(1deg) rotateY(1deg) scale(0.98);
+}
+
+/* Enhanced 3D for buttons */
+.ui-3d.btn {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.ui-3d.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.ui-3d.btn:hover {
+    transform: translateY(-4px) translateZ(10px) rotateX(-2deg) rotateY(2deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ui-3d.btn:hover::before {
+    opacity: 1;
+}
+
+.ui-3d.btn:active {
+    transform: translateY(-1px) translateZ(3px) rotateX(-1deg) rotateY(1deg) scale(0.98);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 3D cards */
+.ui-3d.card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-3d.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    transform: translateZ(-1px);
+    pointer-events: none;
+}
+
+.ui-3d.card:hover {
+    transform: translateY(-8px) translateZ(30px) rotateX(5deg) rotateY(-5deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.ui-3d.card:hover::before {
+    opacity: 1;
+}
+
+/* 3D stat cards with enhanced effects */
+.ui-3d.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.ui-3d.stat-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(99, 102, 241, 0.1) 50%, transparent 70%);
+    transform: rotate(45deg) translateZ(-1px);
+    opacity: 0;
+    transition: all 0.6s;
+    pointer-events: none;
+}
+
+.ui-3d.stat-card:hover {
+    transform: translateY(-12px) translateZ(40px) rotateX(8deg) rotateY(-8deg);
+    box-shadow: 0 25px 50px rgba(99, 102, 241, 0.3);
+}
+
+.ui-3d.stat-card:hover::after {
+    animation: shimmer 0.6s ease-out;
+}
+
+/* 3D table rows */
+.ui-3d.table tbody tr {
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-3d.table tbody tr:hover {
+    transform: translateZ(10px) scale(1.02);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* 3D form controls */
+.ui-3d.form-control,
+.ui-3d.form-select {
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-3d.form-control:focus,
+.ui-3d.form-select:focus {
+    transform: translateZ(5px) rotateX(1deg);
+    box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+}
+
+/* 3D navigation links */
+.ui-3d.nav-link {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-3d.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transform: translateX(-50%) translateZ(-1px);
+    transition: width 0.3s;
+}
+
+.ui-3d.nav-link:hover {
+    transform: translateZ(5px) translateY(-2px);
+}
+
+.ui-3d.nav-link:hover::before {
+    width: 80%;
+}
+
+/* 3D badges */
+.ui-3d.badge {
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-3d.badge:hover {
+    transform: translateZ(8px) scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 3D modal content */
+.ui-3d.modal-content {
+    transform-style: preserve-3d;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-3d.modal-content:hover {
+    transform: translateZ(10px) rotateX(1deg);
+}
+
+/* Tilt effect based on mouse position */
+.ui-3d-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+}
+
+/* Floating animation for special elements */
+.ui-3d-float {
+    animation: float3d 3s ease-in-out infinite;
+}
+
+@keyframes float3d {
+    0%, 100% {
+        transform: translateY(0px) translateZ(0px) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-10px) translateZ(20px) rotateX(2deg);
+    }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+    0% {
+        opacity: 0;
+        transform: rotate(45deg) translateX(-100%) translateZ(-1px);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(45deg) translateX(100%) translateZ(-1px);
+    }
+}
+
+/* Responsive 3D effects */
+@media (max-width: 768px) {
+    .ui-3d:hover {
+        transform: translateZ(10px) rotateX(1deg) rotateY(1deg);
+    }
+    
+    .ui-3d.btn:hover {
+        transform: translateY(-2px) translateZ(5px) rotateX(-1deg) rotateY(1deg);
+    }
+    
+    .ui-3d.card:hover {
+        transform: translateY(-4px) translateZ(15px) rotateX(2deg) rotateY(-2deg);
+    }
+    
+    .ui-3d.stat-card:hover {
+        transform: translateY(-6px) translateZ(20px) rotateX(3deg) rotateY(-3deg);
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .ui-3d,
+    .ui-3d.btn,
+    .ui-3d.card,
+    .ui-3d.stat-card,
+    .ui-3d.table tbody tr,
+    .ui-3d.form-control,
+    .ui-3d.form-select,
+    .ui-3d.nav-link,
+    .ui-3d.badge,
+    .ui-3d.modal-content,
+    .ui-3d-tilt {
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .ui-3d-float {
+        animation: none !important;
+    }
+}
+
+/* Performance optimizations */
+.ui-3d,
+.ui-3d.btn,
+.ui-3d.card,
+.ui-3d.stat-card {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU acceleration for smooth animations */
+.ui-3d:hover,
+.ui-3d.btn:hover,
+.ui-3d.card:hover,
+.ui-3d.stat-card:hover {
+    transform: translate3d(0, 0, 0);
+}

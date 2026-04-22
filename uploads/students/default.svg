@@ -1,0 +1,15 @@
+<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="75" cy="75" r="75" fill="url(#avatarGradient)"/>
+  <circle cx="75" cy="60" r="25" fill="#ffffff" opacity="0.9"/>
+  <ellipse cx="75" cy="120" rx="45" ry="30" fill="#ffffff" opacity="0.8"/>
+  <circle cx="75" cy="60" r="20" fill="#6366f1"/>
+  <circle cx="68" cy="55" r="3" fill="#ffffff"/>
+  <circle cx="82" cy="55" r="3" fill="#ffffff"/>
+  <path d="M 65 70 Q 75 75 85 70" stroke="#ffffff" stroke-width="2" fill="none"/>
+</svg>
